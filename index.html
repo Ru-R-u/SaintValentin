@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Mon Saint-Valentin ? ❤️</title>
+    <style>
+        * {
+            touch-action: manipulation;
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            /* Fond dégradé Saint-Valentin */
+            background-image: radial-gradient(circle at top left, #ff9a9e 0%, #fecfef 30%, #fbc2eb 60%, #ffdde1 100%);
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+            text-align: center;
+            position: relative;
+        }
+
+        /* Fond animé de cœurs */
+        #hearts-background {
+            position: fixed;
+            inset: 0;
+            overflow: hidden;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            color: #ff2e63;
+            opacity: 0.9;
+            animation: floatUp linear infinite;
+            filter: drop-shadow(0 0 6px rgba(255, 46, 99, 0.5));
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0);
+                opacity: 0.9;
+            }
+            100% {
+                transform: translateY(-110vh);
+                opacity: 0;
+            }
+        }
+
+        .container {
+            width: 90%;
+            z-index: 1;
+        }
+
+        h1 {
+            color: #ff4d6d;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+
+        .gif-container img {
+            width: 160px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            width: 100%;
+            min-height: 250px;
+        }
+
+        button {
+            border: none;
+            border-radius: 15px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        #yes-btn {
+            background-color: #ff4d6d;
+            color: white;
+            padding: 15px 30px;
+            box-shadow: 0 5px 15px rgba(255, 77, 109, 0.4);
+            z-index: 100;
+            position: relative;
+        }
+
+        #no-btn {
+            background-color: #adb5bd;
+            color: white;
+            padding: 15px 30px;
+            z-index: 50;
+            position: relative; 
+        }
+
+        /* POPUP TRISTE */
+        #popup-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .popup-content {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            max-width: 85%;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .popup-content img {
+            width: 150px;
+            margin-bottom: 15px;
+        }
+
+        .popup-content h2 {
+            color: #d32f2f;
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+        }
+
+        .close-popup-btn {
+            background-color: #ff4d6d;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* ÉCRAN DE SUCCÈS */
+        #success-screen {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-color: transparent;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 3000;
+            text-align: center;
+        }
+
+        #success-screen img {
+            max-width: 90vw;
+        }
+
+        #success-screen h1 {
+            padding: 20px;
+            color: #ff4d6d;
+            font-size: 1.8rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Fond animé commun -->
+    <div id="hearts-background"></div>
+
+    <div id="main-screen" class="container">
+        <div class="gif-container">
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHpwaG5zbmZqbmZqbmZqbmZqbmZqbmZqbmZqbmZqbmZqbmZqbmZqJmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/c76IJLufpNwSULPk77/giphy.gif" alt="Cute Cat">
+        </div>
+        <h1>Veux-tu être mon Valentin ? ❤️</h1>
+        
+        <div class="btn-group">
+            <button id="yes-btn">OUI !</button>
+            <button id="no-btn">Non</button>
+        </div>
+    </div>
+
+    <!-- POPUP TRISTE -->
+    <div id="popup-overlay">
+        <div class="popup-content">
+            <img src="Images/triste.png" alt="Sad Face">
+            <h2>T'es sûr de pas vouloir être mon Saint Valentin ?</h2>
+            <button class="close-popup-btn" onclick="closePopup()">Okk d'accord...</button>
+        </div>
+    </div>
+
+    <!-- ÉCRAN DE VICTOIRE -->
+    <div id="success-screen">
+        <img src="Images/giphy-minions.gif" alt="Minions">
+        <h1>LET'S GOOOOOOOOOOO ! ☺️😍🌹</h1>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('no-btn');
+        const yesBtn = document.getElementById('yes-btn');
+        const mainScreen = document.getElementById('main-screen');
+        const successScreen = document.getElementById('success-screen');
+        const popup = document.getElementById('popup-overlay');
+        const heartsBackground = document.getElementById('hearts-background');
+
+        let yesScale = 1;
+        const maxScale = 3.5;
+
+        function handleNoAction() {
+            if (yesScale < maxScale) {
+                yesScale += 0.25;
+                yesBtn.style.transform = `scale(${yesScale})`;
+            } else {
+                popup.style.display = 'flex';
+            }
+
+            noBtn.style.position = 'fixed';
+            const padding = 20;
+            const yesRect = yesBtn.getBoundingClientRect();
+            let newX, newY;
+            let isOverlapping = true;
+
+            while (isOverlapping) {
+                newX = Math.random() * (window.innerWidth - noBtn.offsetWidth - padding);
+                newY = Math.random() * (window.innerHeight - noBtn.offsetHeight - padding);
+
+                const safeMargin = 50;
+                const safeZone = {
+                    left: yesRect.left - safeMargin,
+                    right: yesRect.right + safeMargin,
+                    top: yesRect.top - safeMargin,
+                    bottom: yesRect.bottom + safeMargin
+                };
+
+                const overlap = (
+                    newX + noBtn.offsetWidth > safeZone.left &&
+                    newX < safeZone.right &&
+                    newY + noBtn.offsetHeight > safeZone.top &&
+                    newY < safeZone.bottom
+                );
+                if (!overlap) isOverlapping = false;
+            }
+
+            noBtn.style.left = newX + 'px';
+            noBtn.style.top = newY + 'px';
+        }
+
+        function closePopup() {
+            popup.style.display = 'none';
+        }
+
+        noBtn.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            handleNoAction();
+        });
+
+        noBtn.addEventListener('mouseover', handleNoAction);
+
+        yesBtn.addEventListener('click', () => {
+            mainScreen.style.display = 'none';
+            successScreen.style.display = 'flex';
+        });
+
+        // Cœurs animés
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            const emojis = ['❤️', '💖', '💘', '💝', '💕', '💗', '🌹'];
+            heart.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+
+            const size = 18 + Math.random() * 10;
+            heart.style.fontSize = size + 'px';
+
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.bottom = '-40px';
+
+            const duration = 4 + Math.random() * 4;
+            heart.style.animationDuration = duration + 's';
+
+            heartsBackground.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, duration * 1000);
+        }
+
+        setInterval(createHeart, 400);
+    </script>
+</body>
+</html>
